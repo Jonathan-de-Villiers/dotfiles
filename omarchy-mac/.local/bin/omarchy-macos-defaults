@@ -23,6 +23,20 @@ SETTINGS=(
 
 restart_ui() { killall Dock SystemUIServer 2>/dev/null || true; }
 
+# macOS screenshot shortcuts that clash with AeroSpace ⌘⇧N (id|keycode|key char).
+# 28 = ⌘⇧3 save screen, 184 = ⌘⇧5 screenshot toolbar (now on ⌘⇧S via AeroSpace).
+HOTKEYS=("28|20|51" "184|23|53")
+CMD_SHIFT=1179648
+
+set_hotkeys() { # 0 = off, 1 = on (macOS defaults)
+  for h in "${HOTKEYS[@]}"; do
+    IFS='|' read -r id code char <<<"$h"
+    defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$id" \
+      "{enabled = $1; value = { parameters = ($char, $code, $CMD_SHIFT); type = standard; }; }"
+  done
+  /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
+}
+
 case "${1:-}" in
   apply)
     mkdir -p "$(dirname "$BACKUP")"
@@ -42,9 +56,11 @@ case "${1:-}" in
       defaults write "$dom" "$key" "-$type" "$val"
       echo "set $dom $key = $val"
     done
+    set_hotkeys 0; echo "macOS ⌘⇧3 / ⌘⇧5 screenshot shortcuts off (⌘⇧S opens Screenshot)"
     restart_ui
     echo "Done. Log out and back in for key repeat to take effect." ;;
   undo)
+    set_hotkeys 1; echo "macOS ⌘⇧3 / ⌘⇧5 screenshot shortcuts back on"
     [[ -f $BACKUP ]] || { echo "No backup at $BACKUP"; exit 1; }
     while IFS='|' read -r dom key type old; do
       if [[ $old == __unset__ ]]; then

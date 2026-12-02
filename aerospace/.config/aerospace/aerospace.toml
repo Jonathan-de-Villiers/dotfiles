@@ -5,6 +5,9 @@
 config-version = 2
 start-at-login = true
 
+# Always keep 1-5 (shown in the bar even when empty, like Omarchy's Waybar)
+persistent-workspaces = ['1', '2', '3', '4', '5']
+
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 accordion-padding = 30
@@ -39,7 +42,8 @@ outer.top = [{ monitor.built-in = 10 }, 42]
 
 [mode.main.binding]
 # Super = ⌘, following Omarchy's layout. Launcher: Raycast on ⌘Space.
-# ⌘Tab stays the macOS app switcher; ⌘⇧3/4/5 stay macOS screenshots.
+# ⌘Tab stays the macOS app switcher. macOS ⌘⇧3/⌘⇧5 screenshot keys are turned
+# off by omarchy-macos-defaults; screenshots are on ⌘⇧S.
 
 # Apps
 cmd-enter = 'exec-and-forget open -na Ghostty'
@@ -49,6 +53,7 @@ cmd-shift-n = 'exec-and-forget open -na Ghostty --args -e nvim'
 cmd-shift-t = 'exec-and-forget open -na Ghostty --args --title=btop -e btop'
 cmd-shift-g = 'exec-and-forget open -na Ghostty --args -e lazygit'
 cmd-k = 'exec-and-forget open -na Ghostty --args --title=omarchy-keys -e omarchy-keys'
+cmd-shift-s = 'exec-and-forget open -a Screenshot'
 cmd-ctrl-shift-space = 'exec-and-forget open -na Ghostty --args --title=omarchy-theme -e omarchy-theme pick'
 
 # Windows
@@ -83,9 +88,12 @@ cmd-6 = 'workspace 6'
 cmd-7 = 'workspace 7'
 cmd-8 = 'workspace 8'
 cmd-9 = 'workspace 9'
-# Send window to workspace: ⌘⇧N, except 3/4/5 (macOS screenshots) -> ⌘⌃N works for all
+# Send window to workspace: ⌘⇧N (⌘⌃N also works)
 cmd-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
 cmd-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
+cmd-shift-3 = 'move-node-to-workspace 3 --focus-follows-window'
+cmd-shift-4 = 'move-node-to-workspace 4 --focus-follows-window'
+cmd-shift-5 = 'move-node-to-workspace 5 --focus-follows-window'
 cmd-shift-6 = 'move-node-to-workspace 6 --focus-follows-window'
 cmd-shift-7 = 'move-node-to-workspace 7 --focus-follows-window'
 cmd-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
