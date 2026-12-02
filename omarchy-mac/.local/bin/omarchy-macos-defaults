@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# macOS tweaks for the Omarchy feel. Usage: omarchy-macos-defaults apply|undo
+# apply saves the previous values first; undo restores them exactly.
+set -euo pipefail
+
+BACKUP="$HOME/.local/state/omarchy-mac/defaults-backup.txt"
+
+# domain|key|type|value
+SETTINGS=(
+  "com.apple.dock|autohide|bool|true"                              # hide the Dock
+  "com.apple.dock|autohide-delay|float|0"
+  "com.apple.dock|expose-group-apps|bool|true"                     # AeroSpace: readable Mission Control
+  "com.apple.dock|workspaces-swoosh-animation-off|bool|true"       # no Spaces swoosh
+  "com.apple.dock|mru-spaces|bool|false"                           # don't reorder Spaces
+  "NSGlobalDomain|_HIHideMenuBar|bool|true"                        # hide menu bar, SketchyBar replaces it
+  "NSGlobalDomain|KeyRepeat|int|2"                                 # fast key repeat (log out to apply)
+  "NSGlobalDomain|InitialKeyRepeat|int|15"
+  "NSGlobalDomain|ApplePressAndHoldEnabled|bool|false"             # hold a key = repeat, not accent menu
+  "NSGlobalDomain|NSAutomaticWindowAnimationsEnabled|bool|false"
+  "NSGlobalDomain|NSWindowResizeTime|float|0.001"
+  "com.apple.WindowManager|EnableStandardClickToShowDesktop|bool|false" # clicking wallpaper doesn't hide windows
+)
+
+restart_ui() { killall Dock SystemUIServer 2>/dev/null || true; }
+
+case "${1:-}" in
+  apply)
+    mkdir -p "$(dirname "$BACKUP")"
+    if [[ ! -f $BACKUP ]]; then
+      for s in "${SETTINGS[@]}"; do
+        IFS='|' read -r dom key type _ <<<"$s"
+        if old=$(defaults read "$dom" "$key" 2>/dev/null); then
+          echo "$dom|$key|$type|$old" >>"$BACKUP"
+        else
+          echo "$dom|$key|$type|__unset__" >>"$BACKUP"
+        fi
+      done
+      echo "Saved previous values to $BACKUP"
+    fi
+    for s in "${SETTINGS[@]}"; do
+      IFS='|' read -r dom key type val <<<"$s"
+      defaults write "$dom" "$key" "-$type" "$val"
+      echo "set $dom $key = $val"
+    done
+    restart_ui
+    echo "Done. Log out and back in for key repeat to take effect." ;;
+  undo)
+    [[ -f $BACKUP ]] || { echo "No backup at $BACKUP"; exit 1; }
+    while IFS='|' read -r dom key type old; do
+      if [[ $old == __unset__ ]]; then
+        defaults delete "$dom" "$key" 2>/dev/null || true; echo "unset $dom $key"
+      else
+        [[ $type == bool ]] && { [[ $old == 1 ]] && old=true || old=false; }
+        defaults write "$dom" "$key" "-$type" "$old"; echo "restored $dom $key = $old"
+      fi
+    done <"$BACKUP"
+    rm "$BACKUP"
+    restart_ui ;;
+  *) echo "Usage: $0 apply|undo"; exit 1 ;;
+esac

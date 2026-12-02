@@ -1,0 +1,13 @@
+#!/bin/bash
+# Hyprland-style window borders, colored by the active omarchy theme
+THEME="$HOME/.local/state/omarchy-mac/current/theme.sh"
+[ -f "$THEME" ] || THEME="$HOME/.config/omarchy-mac/themes/tokyo-night/theme.sh"
+source "$THEME"
+options=(
+  style=round
+  width=3.0
+  hidpi=on
+  active_color="0xff$ACCENT"
+  inactive_color="0x80$INACTIVE"
+)
+borders "${options[@]}"

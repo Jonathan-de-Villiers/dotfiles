@@ -103,3 +103,6 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+
+# Omarchy-style aliases and tools
+[ -f ~/.config/omarchy-mac/shell.zsh ] && source ~/.config/omarchy-mac/shell.zsh

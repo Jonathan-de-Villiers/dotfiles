@@ -1,0 +1,123 @@
+# Omarchy-style tiling for macOS (AeroSpace)
+# "Super" = Option (⌥). Cheat sheet: ⌥K
+# Docs: https://nikitabobko.github.io/AeroSpace/guide
+
+config-version = 2
+start-at-login = true
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+automatically-unhide-macos-hidden-apps = true
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+on-focus-changed = ['move-mouse window-lazy-center']
+
+# Tell SketchyBar which workspace is focused
+exec-on-workspace-change = ['/bin/bash', '-c',
+  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE']
+
+[exec]
+inherit-env-vars = true
+[exec.env-vars]
+PATH = '${HOME}/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
+
+[key-mapping]
+preset = 'qwerty'
+
+# Top gap leaves room for SketchyBar (bar height 32 + 10).
+[gaps]
+inner.horizontal = 10
+inner.vertical = 10
+outer.left = 10
+outer.right = 10
+outer.bottom = 10
+outer.top = 42
+
+[mode.main.binding]
+# Apps (Omarchy: Super+Return terminal, Super+B browser, ...)
+# Launcher is Raycast on ⌥Space (set in Raycast > Settings > Raycast Hotkey)
+alt-enter = 'exec-and-forget open -na Ghostty'
+alt-b = 'exec-and-forget open -na "Google Chrome" --args --new-window'
+alt-e = 'exec-and-forget open ~'
+alt-n = 'exec-and-forget open -na Ghostty --args -e nvim'
+alt-shift-t = 'exec-and-forget open -na Ghostty --args --title=btop -e btop'
+alt-g = 'exec-and-forget open -na Ghostty --args -e lazygit'
+alt-k = 'exec-and-forget open -na Ghostty --args --title=omarchy-keys -e omarchy-keys'
+alt-ctrl-space = 'exec-and-forget open -na Ghostty --args --title=omarchy-theme -e omarchy-theme pick'
+
+# Windows
+alt-w = 'close --quit-if-last-window'
+alt-f = 'fullscreen'
+alt-t = 'layout floating tiling'
+alt-j = 'layout tiles horizontal vertical'      # toggle split direction
+alt-a = 'layout accordion tiles'                # stacked "tabs"
+
+# Focus (arrows, like Omarchy; hjkl-ish via ctrl)
+alt-left = 'focus --boundaries-action wrap-around-the-whole-tree left'
+alt-down = 'focus --boundaries-action wrap-around-the-whole-tree down'
+alt-up = 'focus --boundaries-action wrap-around-the-whole-tree up'
+alt-right = 'focus --boundaries-action wrap-around-the-whole-tree right'
+
+# Move / swap windows
+alt-shift-left = 'move left'
+alt-shift-down = 'move down'
+alt-shift-up = 'move up'
+alt-shift-right = 'move right'
+
+# Resize
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+
+# Workspaces
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
+alt-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
+alt-shift-3 = 'move-node-to-workspace 3 --focus-follows-window'
+alt-shift-4 = 'move-node-to-workspace 4 --focus-follows-window'
+alt-shift-5 = 'move-node-to-workspace 5 --focus-follows-window'
+alt-shift-6 = 'move-node-to-workspace 6 --focus-follows-window'
+alt-shift-7 = 'move-node-to-workspace 7 --focus-follows-window'
+alt-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
+alt-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
+alt-tab = 'workspace-back-and-forth'
+alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+# Service mode: ⌥⇧; then r reset layout, f float/tile, esc reload config
+alt-shift-semicolon = 'mode service'
+
+[mode.service.binding]
+esc = ['reload-config', 'exec-and-forget sketchybar --reload', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+alt-shift-left = ['join-with left', 'mode main']
+alt-shift-down = ['join-with down', 'mode main']
+alt-shift-up = ['join-with up', 'mode main']
+alt-shift-right = ['join-with right', 'mode main']
+
+# Float small utility windows, like Omarchy does
+[[on-window-detected]]
+if.window-title-regex-substring = 'omarchy-(theme|keys)'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'

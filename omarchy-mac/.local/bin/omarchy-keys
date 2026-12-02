@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Searchable AeroSpace keybinding cheat sheet (⌥K). Esc to close.
+export PATH="/opt/homebrew/bin:$PATH"
+aerospace config --get mode.main.binding --json \
+  | jq -r 'to_entries[] | "\(.key)\t\(.value | if type=="array" then join("; ") else . end)"' \
+  | sed -e 's/alt-/⌥ /; s/shift-/⇧ /; s/ctrl-/⌃ /' \
+  | column -t -s $'\t' \
+  | fzf --reverse --prompt="keys > " --height=100% --no-sort
