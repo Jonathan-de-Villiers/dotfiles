@@ -55,10 +55,10 @@ alt-j = 'layout tiles horizontal vertical'      # toggle split direction
 alt-a = 'layout accordion tiles'                # stacked "tabs"
 
 # Focus (arrows, like Omarchy; hjkl-ish via ctrl)
-alt-left = 'focus --boundaries-action wrap-around-the-whole-tree left'
-alt-down = 'focus --boundaries-action wrap-around-the-whole-tree down'
-alt-up = 'focus --boundaries-action wrap-around-the-whole-tree up'
-alt-right = 'focus --boundaries-action wrap-around-the-whole-tree right'
+alt-left = 'focus --boundaries-action wrap-around-the-workspace left'
+alt-down = 'focus --boundaries-action wrap-around-the-workspace down'
+alt-up = 'focus --boundaries-action wrap-around-the-workspace up'
+alt-right = 'focus --boundaries-action wrap-around-the-workspace right'
 
 # Move / swap windows
 alt-shift-left = 'move left'
