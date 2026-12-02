@@ -6,7 +6,7 @@ Branch: `mac-omarchy` (not pushed). Nvim config deliberately untouched.
 - Installed: AeroSpace, SketchyBar, JankyBorders, Ghostty, Raycast, eza, fzf, zoxide, btop, lazygit, bat, fd, jq.
   Trusted only `felixkratz/formulae/{sketchybar,borders}` (aerospace cask was already trusted).
 - New stow packages (linked with `stow -t ~ <pkg>`):
-  - `aerospace`: tiling + Option(⌥)-as-Super bindings. ⌥K shows the cheat sheet.
+  - `aerospace`: tiling + Command(⌘)-as-Super bindings (Omarchy layout). ⌘K shows the cheat sheet.
   - `sketchybar`: Waybar-style bar (workspaces, app, clock, cpu, volume, battery).
   - `borders`: Hyprland-style active borders.
   - `ghostty`: terminal; theme is included from `~/.local/state/omarchy-mac/current/ghostty.conf`.
@@ -20,7 +20,7 @@ Branch: `mac-omarchy` (not pushed). Nvim config deliberately untouched.
 
 ## Left / needs Jonathan
 - Grant AeroSpace Accessibility (System Settings > Privacy & Security > Accessibility), then `aerospace reload-config`.
-- Raycast: set hotkey to ⌥Space on first launch.
+- Raycast hotkey is ⌘Space (set via `defaults`, works).
 - Log out/in once (key repeat, menu bar hide).
 - Tune `outer.top` gap in `aerospace.toml` if windows overlap the bar (notch displays).
 

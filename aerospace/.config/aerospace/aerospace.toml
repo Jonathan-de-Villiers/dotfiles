@@ -1,5 +1,5 @@
 # Omarchy-style tiling for macOS (AeroSpace)
-# "Super" = Option (⌥). Cheat sheet: ⌥K
+# "Super" = Command (⌘). Cheat sheet: ⌘K
 # Docs: https://nikitabobko.github.io/AeroSpace/guide
 
 config-version = 2
@@ -38,74 +38,82 @@ outer.bottom = 10
 outer.top = [{ monitor.built-in = 10 }, 42]
 
 [mode.main.binding]
-# Apps (Omarchy: Super+Return terminal, Super+B browser, ...)
-# Launcher is Raycast on ⌥Space (set in Raycast > Settings > Raycast Hotkey)
-alt-enter = 'exec-and-forget open -na Ghostty'
-alt-b = 'exec-and-forget open -na "Google Chrome" --args --new-window'
-alt-e = 'exec-and-forget open ~'
-alt-n = 'exec-and-forget open -na Ghostty --args -e nvim'
-alt-shift-t = 'exec-and-forget open -na Ghostty --args --title=btop -e btop'
-alt-g = 'exec-and-forget open -na Ghostty --args -e lazygit'
-alt-k = 'exec-and-forget open -na Ghostty --args --title=omarchy-keys -e omarchy-keys'
-alt-ctrl-space = 'exec-and-forget open -na Ghostty --args --title=omarchy-theme -e omarchy-theme pick'
+# Super = ⌘, following Omarchy's layout. Launcher: Raycast on ⌘Space.
+# ⌘Tab stays the macOS app switcher; ⌘⇧3/4/5 stay macOS screenshots.
+
+# Apps
+cmd-enter = 'exec-and-forget open -na Ghostty'
+cmd-shift-b = 'exec-and-forget open -na "Google Chrome" --args --new-window'
+cmd-shift-f = 'exec-and-forget open ~'
+cmd-shift-n = 'exec-and-forget open -na Ghostty --args -e nvim'
+cmd-shift-t = 'exec-and-forget open -na Ghostty --args --title=btop -e btop'
+cmd-shift-g = 'exec-and-forget open -na Ghostty --args -e lazygit'
+cmd-k = 'exec-and-forget open -na Ghostty --args --title=omarchy-keys -e omarchy-keys'
+cmd-ctrl-shift-space = 'exec-and-forget open -na Ghostty --args --title=omarchy-theme -e omarchy-theme pick'
 
 # Windows
-alt-w = 'close --quit-if-last-window'
-alt-f = 'fullscreen'
-alt-t = 'layout floating tiling'
-alt-j = 'layout tiles horizontal vertical'      # toggle split direction
-alt-a = 'layout accordion tiles'                # stacked "tabs"
+cmd-w = 'close --quit-if-last-window'
+cmd-f = 'fullscreen'
+cmd-t = 'layout floating tiling'
+cmd-j = 'layout tiles horizontal vertical'      # toggle split direction
 
-# Focus (arrows, like Omarchy; hjkl-ish via ctrl)
-alt-left = 'focus --boundaries-action wrap-around-the-workspace left'
-alt-down = 'focus --boundaries-action wrap-around-the-workspace down'
-alt-up = 'focus --boundaries-action wrap-around-the-workspace up'
-alt-right = 'focus --boundaries-action wrap-around-the-workspace right'
+# Focus
+cmd-left = 'focus --boundaries-action wrap-around-the-workspace left'
+cmd-down = 'focus --boundaries-action wrap-around-the-workspace down'
+cmd-up = 'focus --boundaries-action wrap-around-the-workspace up'
+cmd-right = 'focus --boundaries-action wrap-around-the-workspace right'
 
 # Move / swap windows
-alt-shift-left = 'move left'
-alt-shift-down = 'move down'
-alt-shift-up = 'move up'
-alt-shift-right = 'move right'
+cmd-shift-left = 'move left'
+cmd-shift-down = 'move down'
+cmd-shift-up = 'move up'
+cmd-shift-right = 'move right'
 
 # Resize
-alt-minus = 'resize smart -50'
-alt-equal = 'resize smart +50'
+cmd-minus = 'resize smart -50'
+cmd-equal = 'resize smart +50'
 
 # Workspaces
-alt-1 = 'workspace 1'
-alt-2 = 'workspace 2'
-alt-3 = 'workspace 3'
-alt-4 = 'workspace 4'
-alt-5 = 'workspace 5'
-alt-6 = 'workspace 6'
-alt-7 = 'workspace 7'
-alt-8 = 'workspace 8'
-alt-9 = 'workspace 9'
-alt-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
-alt-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
-alt-shift-3 = 'move-node-to-workspace 3 --focus-follows-window'
-alt-shift-4 = 'move-node-to-workspace 4 --focus-follows-window'
-alt-shift-5 = 'move-node-to-workspace 5 --focus-follows-window'
-alt-shift-6 = 'move-node-to-workspace 6 --focus-follows-window'
-alt-shift-7 = 'move-node-to-workspace 7 --focus-follows-window'
-alt-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
-alt-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
-alt-tab = 'workspace-back-and-forth'
-alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+cmd-1 = 'workspace 1'
+cmd-2 = 'workspace 2'
+cmd-3 = 'workspace 3'
+cmd-4 = 'workspace 4'
+cmd-5 = 'workspace 5'
+cmd-6 = 'workspace 6'
+cmd-7 = 'workspace 7'
+cmd-8 = 'workspace 8'
+cmd-9 = 'workspace 9'
+# Send window to workspace: ⌘⇧N, except 3/4/5 (macOS screenshots) -> ⌘⌃N works for all
+cmd-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
+cmd-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
+cmd-shift-6 = 'move-node-to-workspace 6 --focus-follows-window'
+cmd-shift-7 = 'move-node-to-workspace 7 --focus-follows-window'
+cmd-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
+cmd-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
+cmd-ctrl-1 = 'move-node-to-workspace 1 --focus-follows-window'
+cmd-ctrl-2 = 'move-node-to-workspace 2 --focus-follows-window'
+cmd-ctrl-3 = 'move-node-to-workspace 3 --focus-follows-window'
+cmd-ctrl-4 = 'move-node-to-workspace 4 --focus-follows-window'
+cmd-ctrl-5 = 'move-node-to-workspace 5 --focus-follows-window'
+cmd-ctrl-6 = 'move-node-to-workspace 6 --focus-follows-window'
+cmd-ctrl-7 = 'move-node-to-workspace 7 --focus-follows-window'
+cmd-ctrl-8 = 'move-node-to-workspace 8 --focus-follows-window'
+cmd-ctrl-9 = 'move-node-to-workspace 9 --focus-follows-window'
+cmd-ctrl-tab = 'workspace-back-and-forth'
 
-# Service mode: ⌥⇧; then r reset layout, f float/tile, esc reload config
-alt-shift-semicolon = 'mode service'
+# Service mode: ⌘⇧; then a stacked/tiles, r reset layout, f float/tile, esc reload config
+cmd-shift-semicolon = 'mode service'
 
 [mode.service.binding]
 esc = ['reload-config', 'exec-and-forget sketchybar --reload', 'mode main']
+a = ['layout accordion tiles', 'mode main']
 r = ['flatten-workspace-tree', 'mode main']
 f = ['layout floating tiling', 'mode main']
 backspace = ['close-all-windows-but-current', 'mode main']
-alt-shift-left = ['join-with left', 'mode main']
-alt-shift-down = ['join-with down', 'mode main']
-alt-shift-up = ['join-with up', 'mode main']
-alt-shift-right = ['join-with right', 'mode main']
+cmd-shift-left = ['join-with left', 'mode main']
+cmd-shift-down = ['join-with down', 'mode main']
+cmd-shift-up = ['join-with up', 'mode main']
+cmd-shift-right = ['join-with right', 'mode main']
 
 # Float small utility windows, like Omarchy does
 [[on-window-detected]]

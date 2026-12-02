@@ -1,4 +1,4 @@
-# Omarchy-style Ghostty. Theme comes from omarchy-theme (⌥⌃Space).
+# Omarchy-style Ghostty. Theme comes from omarchy-theme (⌘⌃⇧Space).
 config-file = ?~/.local/state/omarchy-mac/current/ghostty.conf
 
 font-family = JetBrainsMono Nerd Font
