@@ -1,5 +1,5 @@
 #!/bin/bash
-# Waybar-style top bar: workspaces | clock | cpu, volume, battery
+# Waybar-style top bar: workspaces, app | cpu, volume, battery, clock
 source "$CONFIG_DIR/colors.sh"
 PLUGINS="$CONFIG_DIR/plugins"
 FONT="JetBrainsMono Nerd Font"
@@ -29,12 +29,12 @@ sketchybar --add item front_app left \
   --set front_app icon.drawing=off label.color=$MUTED_COLOR padding_left=12 script="$PLUGINS/front_app.sh" \
   --subscribe front_app front_app_switched
 
-# --- Center: clock ---
-sketchybar --add item clock center \
+# --- Right (first added = rightmost) ---
+# Clock is on the far right, not centered: the center is hidden by the MacBook notch.
+sketchybar --add item clock right \
   --set clock update_freq=30 icon.drawing=off script="$PLUGINS/clock.sh" \
-    click_script="open -a Calendar"
+    padding_left=12 click_script="open -a Calendar"
 
-# --- Right ---
 sketchybar --add item battery right \
   --set battery update_freq=120 script="$PLUGINS/battery.sh" \
   --subscribe battery system_woke power_source_change
