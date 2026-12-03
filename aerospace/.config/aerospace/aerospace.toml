@@ -54,6 +54,7 @@ cmd-shift-t = 'exec-and-forget open -na Ghostty --args --title=btop -e btop'
 cmd-shift-g = 'exec-and-forget open -na Ghostty --args -e lazygit'
 cmd-k = 'exec-and-forget open -na Ghostty --args --title=omarchy-keys -e omarchy-keys'
 cmd-shift-s = 'exec-and-forget open -a Screenshot'
+f13 = 'exec-and-forget open -a Screenshot'      # Print Screen on PC keyboards
 cmd-ctrl-shift-space = 'exec-and-forget open -na Ghostty --args --title=omarchy-theme -e omarchy-theme pick'
 
 # Windows

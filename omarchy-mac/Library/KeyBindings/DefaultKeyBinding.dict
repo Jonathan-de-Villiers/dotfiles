@@ -1,0 +1,12 @@
+/* PC-style Home/End in macOS text fields (apps read this on launch).
+   Home/End = start/end of line, ⇧ selects, ⌃ = start/end of document. */
+{
+  "\UF729"   = moveToBeginningOfLine:;
+  "\UF72B"   = moveToEndOfLine:;
+  "$\UF729"  = moveToBeginningOfLineAndModifySelection:;
+  "$\UF72B"  = moveToEndOfLineAndModifySelection:;
+  "^\UF729"  = moveToBeginningOfDocument:;
+  "^\UF72B"  = moveToEndOfDocument:;
+  "^$\UF729" = moveToBeginningOfDocumentAndModifySelection:;
+  "^$\UF72B" = moveToEndOfDocumentAndModifySelection:;
+}
